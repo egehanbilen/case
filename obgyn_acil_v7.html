@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acil Nöbeti — OB/GYN</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,800;1,400&family=Karla:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#faf8f4;--s1:#fff;--s2:#f5f1ea;--s3:#ebe5da;
+--bd:#d8d0c2;--tx:#1c1810;--tx2:#68604e;--tx3:#988e7c;
+--ac:#b83a1e;--ac2:#d04a2a;--acg:rgba(184,58,30,.06);
+--em:#1b7a4c;--emg:rgba(27,122,76,.06);--emb:#e4f4ec;
+--rs:#b42030;--rsg:rgba(180,32,48,.06);--rsb:#fce6e9;
+--am:#946e18;--amg:rgba(148,110,24,.06);--amb:#f9f1de;
+--vi:#584a9a;--vig:rgba(88,74,154,.05);
+--r:10px;--f:'Karla',sans-serif;--fs:'Fraunces',serif;--fm:'Fira Code',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--tx);font-family:var(--f);font-size:15px;line-height:1.65}
+.app{max-width:940px;margin:0 auto;padding:20px 16px}
+.gr{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.gr{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.gr{grid-template-columns:1fr}.sc2{padding:20px 16px!important}}
+.cd{background:var(--s1);border:2px solid var(--bd);border-radius:var(--r);padding:22px 18px;cursor:pointer;transition:all .2s}
+.cd:hover{border-color:var(--ac);box-shadow:0 3px 14px rgba(0,0,0,.05)}
+.cd.dn{border-color:var(--em);background:var(--emb)}
+.cd-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.cd-num{font-family:var(--fm);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ac);font-weight:600}
+.cd.dn .cd-num{color:var(--em)}
+.cd-ico{font-size:24px}
+.cd-t{font-family:var(--fs);font-size:17px;font-weight:700;line-height:1.25;margin-bottom:6px}
+.cd-d{font-size:12px;color:var(--tx2);line-height:1.5}
+.cd-ft{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+.cd-df{display:flex;gap:3px}
+.cd-dt{width:7px;height:7px;border-radius:50%;background:var(--s3)}.cd-dt.on{background:var(--am)}
+.cd-st{font-size:11px;font-weight:800}.cd-st.r{color:var(--ac)}.cd-st.d{color:var(--em)}
+.gm{display:none}.gm.on{display:block}
+.bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px}
+.bk{display:inline-flex;align-items:center;gap:4px;background:var(--s1);border:2px solid var(--bd);color:var(--tx2);font-family:var(--f);font-size:12px;padding:6px 14px;border-radius:8px;cursor:pointer;font-weight:700;transition:all .15s}
+.bk:hover{border-color:var(--tx2);color:var(--tx)}
+.scs{display:flex;gap:18px}
+.sc{text-align:center}.sn{font-family:var(--fm);font-size:20px;font-weight:600}.sl{font-size:9px;color:var(--tx3);text-transform:uppercase;letter-spacing:1px}
+.sn.g{color:var(--em)}.sn.r{color:var(--rs)}
+.pg{display:flex;gap:3px;margin-bottom:18px}
+.ps{flex:1;height:4px;background:var(--s3);border-radius:4px;transition:background .3s}.ps.a{background:var(--ac)}.ps.d{background:var(--em)}
+/* Phase indicator */
+.phase{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:6px;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.phase.p1{background:#e8f0fe;color:#1a56c4}
+.phase.p2{background:#fef3e0;color:#a06800}
+.phase.p3{background:#e6f5ee;color:#1a6040}
+.phase.p4{background:#fce6e9;color:#a01828}
+
+.sc2{background:var(--s1);border:2px solid var(--bd);border-radius:var(--r);padding:28px 26px;margin-bottom:14px;animation:fu .3s ease}
+@keyframes fu{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.lbl{font-family:var(--fm);font-size:10px;color:var(--ac);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px;font-weight:600}
+.ttl{font-family:var(--fs);font-size:24px;font-weight:700;margin-bottom:16px;line-height:1.25}
+.narr{background:var(--s2);border-left:4px solid var(--ac);border-radius:0 var(--r) var(--r) 0;padding:16px 18px;margin-bottom:16px;font-size:14px;line-height:1.9;font-style:italic}
+.sx{font-size:14px;line-height:1.9;margin-bottom:4px}
+.hl{color:var(--am);font-weight:700}.cr{color:var(--rs);font-weight:700}.ok{color:var(--em);font-weight:700}
+.vb{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;background:var(--s2);border:2px solid var(--bd);border-radius:var(--r);padding:14px;margin:16px 0}
+.vi{text-align:center;padding:4px 0}.vl{font-size:10px;color:var(--tx3);text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;font-weight:700}
+.vv{font-family:var(--fm);font-size:14px;font-weight:600}.vv.c{color:var(--rs)}.vv.w{color:var(--am)}.vv.g{color:var(--em)}
+.lp{background:var(--s2);border:2px solid var(--bd);border-radius:var(--r);overflow:hidden;margin:16px 0}
+.lh{font-family:var(--fm);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--tx2);padding:10px 16px;border-bottom:2px solid var(--bd);background:var(--s3);font-weight:600}
+.lr{display:flex;justify-content:space-between;align-items:center;padding:9px 16px;border-bottom:1px solid var(--s3);font-size:13px}.lr:last-child{border-bottom:none}
+.ln{color:var(--tx2);font-weight:500}.lv{font-family:var(--fm);font-weight:600}.lv.h{color:var(--rs)}.lv.n{color:var(--em)}
+.lrf{font-size:10px;color:var(--tx3);margin-left:6px;font-weight:400}
+.ql{margin-top:22px;font-weight:800;font-size:15px;color:var(--ac);margin-bottom:4px;line-height:1.5}
+.qt{font-size:11px;color:var(--tx3);margin-bottom:12px;font-weight:500}
+.os{display:flex;flex-direction:column;gap:8px}
+.ob{display:flex;align-items:flex-start;gap:12px;background:var(--s2);border:2px solid var(--bd);border-radius:var(--r);padding:14px 16px;cursor:pointer;transition:all .15s;font-size:14px;line-height:1.55;text-align:left;font-family:var(--f);color:var(--tx);font-weight:500}
+.ob:hover:not(.ds){border-color:var(--ac);background:var(--acg)}
+.ol{display:flex;align-items:center;justify-content:center;width:28px;height:28px;min-width:28px;margin-top:1px;background:var(--s1);border:2px solid var(--bd);border-radius:7px;font-family:var(--fm);font-size:12px;font-weight:700;color:var(--ac)}
+.ob.ok2{border-color:var(--em);background:var(--emb)}.ob.ok2 .ol{background:var(--em);border-color:var(--em);color:#fff}
+.ob.no2{border-color:var(--rs);background:var(--rsb)}.ob.no2 .ol{background:var(--rs);border-color:var(--rs);color:#fff}
+.ob.ds{opacity:.35;cursor:default;pointer-events:none}
+.ck{width:18px;height:18px;min-width:18px;margin-top:2px;border:2px solid var(--bd);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:transparent;transition:all .12s}
+.ob.chk .ck{border-color:var(--ac);background:var(--ac);color:#fff}
+.ob.chk{border-color:var(--ac);background:var(--acg)}
+.sm{display:inline-flex;margin-top:12px;padding:11px 26px;background:var(--ac);border:none;border-radius:8px;color:#fff;font-family:var(--f);font-size:13px;font-weight:800;cursor:pointer}.sm:hover{background:var(--ac2)}.sm:disabled{opacity:.25;cursor:default}
+.fb{margin-top:16px;padding:18px 20px;border-radius:var(--r);font-size:13px;line-height:1.8;display:none}
+.fb.sh{display:block;animation:fu .25s ease}
+.fb.fok{background:var(--emb);border:2px solid rgba(27,122,76,.2)}
+.fb.fno{background:var(--rsb);border:2px solid rgba(180,32,48,.2)}
+.fb.fpt{background:var(--amb);border:2px solid rgba(148,110,24,.2)}
+.ft{font-weight:900;font-size:14px;margin-bottom:6px}
+.fb.fok .ft{color:var(--em)}.fb.fno .ft{color:var(--rs)}.fb.fpt .ft{color:var(--am)}
+.tw{background:rgba(88,74,154,.04);border:2px solid rgba(88,74,154,.1);border-radius:8px;padding:14px 16px;margin-top:12px;font-size:13px;line-height:1.8}
+.twt{font-weight:900;color:var(--vi);margin-bottom:4px;font-size:13px}
+.hb{display:inline-flex;background:var(--s1);border:2px dashed var(--bd);color:var(--tx3);font-family:var(--f);font-size:11px;padding:5px 12px;border-radius:6px;cursor:pointer;margin-top:10px;font-weight:700;transition:all .12s}
+.hb:hover{border-color:var(--am);color:var(--am)}
+.ht{margin-top:8px;font-size:12px;color:#7a6010;line-height:1.7;display:none;padding:12px 14px;background:var(--amb);border-radius:8px;border:2px solid rgba(148,110,24,.15)}.ht.sh{display:block;animation:fu .2s ease}
+.nx{display:none;width:100%;padding:14px;background:var(--ac);border:none;border-radius:var(--r);color:#fff;font-family:var(--f);font-size:14px;font-weight:800;cursor:pointer;margin-top:14px;align-items:center;justify-content:center}.nx.sh{display:flex}.nx:hover{background:var(--ac2)}
+.rs2{text-align:center;padding:48px 28px}
+.re{font-size:56px;margin-bottom:18px;display:block}
+.rt{font-family:var(--fs);font-size:30px;font-weight:800;margin-bottom:10px}
+.rsu{color:var(--tx2);font-size:14px;margin-bottom:26px}
+.rp{font-family:var(--fm);font-size:44px;font-weight:700;color:var(--em)}
+.rbd{display:flex;justify-content:center;gap:16px;margin:20px 0 28px;flex-wrap:wrap}
+.bi{background:var(--s2);border:2px solid var(--bd);border-radius:var(--r);padding:14px 22px;min-width:85px}
+.bv{font-family:var(--fm);font-size:22px;font-weight:700}.bl{font-size:11px;color:var(--tx2);margin-top:2px;font-weight:600}
+.rb{padding:13px 30px;background:var(--ac);border:none;border-radius:var(--r);color:#fff;font-family:var(--f);font-size:14px;font-weight:800;cursor:pointer}.rb:hover{background:var(--ac2)}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="gr" id="gr"></div>
+<div class="gm" id="gm">
+<div class="bar"><button class="bk" onclick="back()">← Olgular</button><div class="scs"><div class="sc"><div class="sn g" id="sG">0</div><div class="sl">Doğru</div></div><div class="sc"><div class="sn r" id="sR">0</div><div class="sl">Yanlış</div></div></div></div>
+<div class="pg" id="pg"></div>
+<div id="sb"></div>
+<div class="fb" id="fb"><div class="ft" id="fbt"></div><div id="fbtx"></div></div>
+<button class="nx" id="nx" onclick="nxS()">Devam Et →</button>
+</div>
+<div id="fin"></div>
+</div>
+<script>
+// Phase labels
+const PH={1:'<div class="phase p1">🔍 Faz 1 — Yaklaşım</div>',2:'<div class="phase p2">🎯 Faz 2 — Tanı</div>',3:'<div class="phase p3">💊 Faz 3 — Yönetim</div>',4:'<div class="phase p4">🚨 Faz 4 — Kurtarma</div>'};
+
+const D=[
+// ══════════════════ 0: PPH ══════════════════
+{title:"Doğum Sonrası Bayılma",icon:"🩸",desc:"NSD sonrası 6. saatte hemşire hastayı baygın buluyor",diff:3,steps:[
+// F1
+{p:1,lbl:"Soru 1/8",ttl:"İlk Temas",
+html:`<div class="narr">Pratisyen hekim olarak gece acil nöbetindesiniz. Kadın doğum uzmanı evinde — 30 dk uzakta. Hemşire sizi aradı: "314'teki lohusa bayılmış, her yer kan!"</div>
+<p class="sx">Odaya giriyorsunuz: 28 yaşında, 6 saat önce NSD yapmış. <span class="cr">Soluk, soğuk terli, bilinç bulanık</span>. Yatak <span class="cr">kana bulanmış</span>.</p>
+<div class="vb"><div class="vi"><div class="vl">TA</div><div class="vv c">78/42</div></div><div class="vi"><div class="vl">Nabız</div><div class="vv c">134</div></div><div class="vi"><div class="vl">SpO₂</div><div class="vv w">93%</div></div><div class="vi"><div class="vl">Solunum</div><div class="vv w">26/dk</div></div></div>`,
+type:"single",q:"Odaya girdiniz. İlk 10 saniyede ne yaparsınız?",
+options:["Vajinal kanamayı değerlendirmek için bacakları açmak","Yüksek sesle yardım çağırıp havayolunu kontrol etmek","Tansiyon ölçümünü tekrarlamak","Hemşireye ne olduğunu sormak"],
+correct:1,hint:"Tek başınıza şok yönetemezsiniz. Ekip toplamanız gerekiyor.",
+feedOk:"Doğru! İlk 10 saniye = YARDIM ÇAĞIR + havayolu. Şok yönetimi ekip işidir. Anestezi, hemşire ekip, kan bankası — hepsi eş zamanlı harekete geçmeli.",
+feedNo:"YARDIM ÇAĞIR + havayolu. Tek hekim hem resüsite hem tanı koyamaz. Şok İndeksi = 134/78 = 1.72 → sınıf 3-4 hemorajik şok.",
+teach:"<b>Şok İndeksi</b> = Nabız / Sistolik TA. >0.9 anormal, >1.7 masif kanama. Gebelerde kompansasyon mekanizması güçlüdür — TA GEÇ düşer, Sİ daha erken alarm verir."},
+
+{p:1,lbl:"Soru 2/8",ttl:"Anamnez — Ne Sorarsınız?",
+html:`<p class="sx">Ekip toplanıyor. Hemşireden hızlı bilgi alıyorsunuz. Doğum normal vajinal, epizyo onarılmış, bebek 3200g. Plasenta "tam çıktı" denilmiş.</p>`,
+type:"single",q:"Hemşireye soracağınız EN ÖNEMLİ soru hangisi?",
+options:["Bebeğin Apgar skoru neydi?","Doğumdan bu yana ne kadar kanama oldu ve kaç ped ıslandı?","Hasta ne yedi?","Ailede kanama hastalığı var mı?"],
+correct:1,hint:"Kanama miktarını tahmin etmek şokun derecesini anlamanızı sağlar.",
+feedOk:"Doğru! Kanama miktarı = şok derecesi. Pedlerin sayısı, çarşaf, yatak altı — hepsi tahmini kan kaybını gösterir. >500 mL (NSD) veya >1000 mL (C/S) = PPH tanımı. Ama klinik tablo (şok bulguları) her zaman rakamlara göre önceliklidir.",
+feedNo:"Kanama miktarı en kritik bilgi! Apgar bebekle ilgili, aile öyküsü bu acil durumda ikincil. Kanama miktarı tedavi agresifliğini belirler.",
+teach:"<b>PPH Tanımı:</b> NSD sonrası >500 mL, C/S sonrası >1000 mL. AMA: klinik şok bulguları varsa miktardan bağımsız olarak ciddi PPH kabul et."},
+
+{p:1,lbl:"Soru 3/8",ttl:"Muayene — Neyi Arıyorsunuz?",
+html:`<p class="sx">IV erişim sağlandı, sıvı akıyor. Muayeneye geçiyorsunuz. Postpartum kanamada nedenin belirlenmesi tedaviyi yönlendirir.</p>`,
+type:"single",q:"PPH'da neden araştırmasında kullanılan '4T' kuralının ilk ve en sık bileşeni nedir?",
+options:["Travma — doğum yolu laserasyon","Tonus — uterus atonisi","Tissue — plasenta retansiyonu","Trombin — koagülasyon bozukluğu"],
+correct:1,hint:"4T: Tonus (%70-80), Travma (%20), Tissue (%10), Trombin (%1). En sık hangisi?",
+feedOk:"Doğru! Tonus (uterus atonisi) PPH'nın %70-80'inden sorumludur. Muayenede ilk bakacağınız şey: uterus kasılıyor mu? Göbeğin üstünden fundusa bastırın — sert mi yumuşak mı?",
+feedNo:"Tonus = %70-80! En sık neden uterus atonisidir. Muayenede ilk adım fundal palpasyondur.",
+teach:"<b>4T Kuralı — Sıklık sırası:</b> Tonus %70-80 (atoni) → Travma %20 (laserasyon) → Tissue %10 (retansiyon) → Trombin %1 (koagülopati). Pratisyen hekim olarak Tonus'u 30 saniyede değerlendirebilirsiniz."},
+
+// F2
+{p:2,lbl:"Soru 4/8",ttl:"Bulgular — Tanınız Nedir?",
+html:`<div class="vb"><div class="vi"><div class="vl">Uterus</div><div class="vv c">Yumuşak, hamur kıvamı</div></div><div class="vi"><div class="vl">Fundus</div><div class="vv c">Göbek üstü</div></div><div class="vi"><div class="vl">Kanama</div><div class="vv c">Aktif, parlak kırmızı</div></div><div class="vi"><div class="vl">Perine</div><div class="vv g">Onarım intakt</div></div><div class="vi"><div class="vl">Mesane</div><div class="vv w">Glob (+)</div></div></div>`,
+type:"single",q:"Bu bulguların gösterdiği tanı nedir?",
+options:["Doğum yolu laserasyon — serviks veya vajen yırtığı","Uterus atonisi — uterus kasılamıyor","Plasenta retansiyonu — plasenta parçası içeride kalmış","Uterus rüptürü — sessiz yırtık"],
+correct:1,hint:"Yumuşak uterus + fundus yüksek + aktif kanama + perine intakt...",
+feedOk:"Doğru tanı! Uterus atonisi. Yumuşak ('hamur kıvamı') uterus = kasılamıyor = kanama duramıyor. Perine intakt = travma dışlandı. Mesane glob'u ayrıca dikkat çekici — dolu mesane atoniye KATKI YAPAN bir faktör!",
+feedNo:"Uterus atonisi! Yumuşak uterus = kanama kaynağı. Laserasyon'da perine/serviks hasarı olur. Retansiyon'da plasenta sorgulanır. Rüptürde akut karın tablosu beklenir.",
+teach:"<b>Mesane Glob'u:</b> Dolu mesane uterusun kasılmasını fiziksel olarak engeller. En sık gözden kaçan ama en kolay düzeltilebilen faktör!"},
+
+// F3
+{p:3,lbl:"Soru 5/8",ttl:"İlk Tedavi Adımlarınız",
+html:`<p class="sx">Tanı: uterus atonisi. Uzman 15 dk sonra gelecek.</p>`,
+type:"multi",q:"Eş zamanlı başlatacağınız tedavileri seçin:",
+options:["Bimanuel uterus masajı","Mesane sondası takarak mesaneyi boşalt","Oksitosin 20 IU / 1000mL RL infüzyon","Traneksamik asit 1g IV","Hemen histerektomi hazırlığı"],
+correctMulti:[0,1,2,3],hint:"Masaj + sonda + oksitosin = ilk basamak. TXA erken verilmeli (WOMAN trial). Histerektomi bu aşamada?",
+feedOk:"Mükemmel! Dört eş zamanlı eylem: Masaj (mekanik) + Sonda (engeli kaldır) + Oksitosin (1. basamak uterotonik) + TXA (WOMAN trial: ilk 3 saatte mortaliteyi %20-30↓). Histerektomi tüm basamaklar başarısız olursa SON ÇARE.",
+feedNo:"Dört eylem: Masaj + Sonda + Oksitosin + TXA. Histerektomi son çaredir — ilaç tedavisi, balon tamponad, cerrahi kompresyon denenmeden düşünülmez.",
+teach:"<b>WOMAN Trial (2017):</b> TXA ilk 3 saatte → kanama ölümünü %20-30↓. 3 saatten sonra fayda YOK. Pratisyen hekim olarak TXA 1g IV vermek uzman becerisi gerektirmez ama HAYAT KURTARIR."},
+
+{p:3,lbl:"Soru 6/8",ttl:"Lab Yorumlama",
+html:`<p class="sx">Tedavi devam ediyor. Lab geldi:</p>
+<div class="lp"><div class="lh">Acil Lab</div>
+<div class="lr"><span class="ln">Hb</span><span class="lv h">6.8 g/dL <span class="lrf">(12-16)</span></span></div>
+<div class="lr"><span class="ln">Trombosit</span><span class="lv n">172.000 <span class="lrf">(150-400K)</span></span></div>
+<div class="lr"><span class="ln">Fibrinojen</span><span class="lv h">155 mg/dL <span class="lrf">(gebe: 400-600)</span></span></div>
+<div class="lr"><span class="ln">INR</span><span class="lv h">1.5 <span class="lrf">(0.8-1.2)</span></span></div></div>`,
+type:"single",q:"Trombosit normal. Rahat olabilir misiniz?",
+options:["Evet — trombosit normal, koagülasyon çalışıyor","Hayır — fibrinojen DİK'te İLK düşer, trombosit EN SON düşer, erken DİK başlamış","Sadece kan verin, koagülasyonla ilgilenmeye gerek yok","Lab tekrar edilmeli, hata olabilir"],
+correct:1,hint:"Gebelikte fibrinojen normalde 400-600. 155 = ?",
+feedOk:"Doğru! Erken DİK. Fibrinojen 155 gebe için kritik (normal 400-600). DİK düşme sırası: fibrinojen → INR → trombosit. Normal trombosit = sizi KANDIRMASIN!",
+feedNo:"Erken DİK! Fibrinojen İLK düşer, trombosit EN SON. 155 mg/dL gebe için kritik. Masif transfüzyon gerekli: ES + TDP + kriyopresipitat.",
+teach:"<b>Fibrinojen <200 mg/dL</b> = masif transfüzyon tetikleyicisi. Kriyopresipitat 10 ünite → fibrinojeni ~100 mg/dL artırır. Cross-match beklemeden O Rh(−) kan verilebilir."},
+
+// F4
+{p:4,lbl:"Soru 7/8",ttl:"Kötüleşme — Oksitosin İşe Yaramadı",
+html:`<p class="sx">20 dk oldu. Masaj + oksitosin + TXA uygulandı. Uterus <span class="cr">hâlâ atone</span>. Kanama devam ediyor. Masif transfüzyon başladı.</p>`,
+type:"single",q:"Oksitosin yanıtsız. Uzman 5 dk sonra gelecek. Şimdi ne yaparsınız?",
+options:["Sadece bekleyin — cerrahi gerektiren durumda uzmanın işi","Misoprostol 800-1000 mcg REKTAL uygulayın","Bakri balonu yerleştirin","Aort kompresyonu yapın"],
+correct:1,hint:"Misoprostol rektal — buzdolabı gerektirmez, IV erişim gerektirmez, pratisyen uygulayabilir.",
+feedOk:"Doğru! Misoprostol 800-1000 mcg rektal = 2. basamak uterotonik. Buzdolabı gerektirmez (karbetosinden farkı), IV gerektirmez, pratisyen rahatça uygulayabilir. Bakri balonu deneyim gerektirir — uzmanı bekleyin.",
+feedNo:"Misoprostol rektal! Pratisyenin uygulayabileceği en etkili 2. basamak müdahale. Beklemek zaman kaybıdır. Bakri balonu uzman müdahalesidir.",
+teach:"<b>Misoprostol Avantajları:</b> Ucuz, stabil (buzdolabı gerekmez), rektal/sublingual verilebilir, IV erişim gerekmez. Kaynak kısıtlı ortamlarda hayat kurtarıcı. WHO temel ilaç listesinde."},
+
+{p:4,lbl:"Soru 8/8",ttl:"Uzman Geldi — Final",
+html:`<p class="sx">Uzman geldi. Bakri balonu yerleştirdi, kanama durdu. Hasta stabilize oldu. Sizin başlattığınız tedaviler hayat kurtardı.</p>`,
+type:"single",q:"Bu olgunun kesin tanısı nedir?",
+options:["Primer PPH — Uterus atonisi + erken DİK","Sekonder PPH — Plasenta retansiyonu","Amniyotik sıvı embolisi","Uterin inversyon"],
+correct:0,hint:"<24 saat = primer. 4T: Tonus. Fibrinojen↓ + INR↑ = ?",
+feedOk:"🎯 Primer PPH — Atoni + Erken DİK. Sizin yaptıklarınız: ekip topladınız, masaj + sonda + oksitosin + TXA + misoprostol uyguladınız, DİK'i fark ettiniz. Bu müdahaleler hastayı hayatta tuttu.",
+feedNo:"Primer PPH — Atoni + DİK. 6 saat < 24 saat = primer. Atoni en sık neden. Fibrinojen↓ + INR↑ = DİK.",
+teach:"<b>Özet — Pratisyen PPH Algoritması:</b> 1) Yardım çağır 2) IV + O₂ + sonda 3) Fundal palpasyon → atoni? 4) Masaj + oksitosin + TXA 5) Yanıt yoksa misoprostol 6) Uzmanı bekle. Bu 6 adım uzman becerisi gerektirmez ama hayat kurtarır."}
+]},
+
+// ══════════════════ 1: ECTOPIC ══════════════════
+{title:"Kasıkta Bıçak Gibi Ağrı",icon:"⚡",desc:"Genç kadın, sol kasık ağrısı ve bayılma hissi ile acile geliyor",diff:3,steps:[
+{p:1,lbl:"Soru 1/7",ttl:"İlk Karşılaşma",
+html:`<div class="narr">Gece 22:00. 26 yaşında kadın eğilerek yürüyor. "2 gündür sol kasığım ağrıyor, bayılacak gibi oldum." Yüzü solgun.</div>
+<p class="sx">Son adet: <span class="hl">7 hafta önce</span>. <span class="cr">Sol kasıkta keskin ağrı</span>. <span class="hl">Kahverengi lekelenme</span>. Ağrı <span class="cr">"sol omzuma da vuruyor"</span>.</p>`,
+type:"single",q:"Karın ağrılı genç kadında ilk sormanız gereken soru nedir?",
+options:["Ne yediniz?","Son adet tarihiniz ne, gebe olabilir misiniz?","Daha önce ameliyat oldunuz mu?","İdrar yaparken yanma var mı?"],
+correct:1,hint:"Doğurganlık çağındaki BÜTÜN kadınlarda karın ağrısı = önce gebeliği dışla!",
+feedOk:"Doğru! Doğurganlık çağında karın ağrısı = İLK soru gebelik. Son adet tarihi 7 hafta önce → gebe olabilir → ektopik dahil tüm gebelik komplikasyonları düşünülmeli. Bu soru hayat kurtarır!",
+feedNo:"İlk soru: SON ADET TARİHİ / GEBELİK. Doğurganlık çağındaki her kadında karın ağrısı → gebelik dışlamadan ilerlemeyin. Bu kural hayat kurtarır.",
+teach:"<b>Altın Kural:</b> Doğurganlık çağında (15-49 yaş) karın ağrısı = gebelik dışlanana kadar gebe kabul et. İdrar gebelik testi 2 dakikada sonuç verir — bu testi acilde ASLA atlamamalısınız."},
+
+{p:1,lbl:"Soru 2/7",ttl:"Alarm Zilleri",
+html:`<p class="sx">Hastanın özgeçmişi: G2P0A1 (1 önceki düşük). <span class="hl">Klamidya tedavisi görmüş</span>. Sigara içiyor. Ağrı <span class="cr">sol omuza yansıyor</span>.</p>
+<div class="vb"><div class="vi"><div class="vl">TA</div><div class="vv w">92/58</div></div><div class="vi"><div class="vl">Nabız</div><div class="vv w">112</div></div></div>`,
+type:"multi",q:"Bu hastada ektopik gebelik riskini artıran faktörleri seçin:",
+options:["Klamidya öyküsü → tubal hasar","Önceki düşük öyküsü","Sigara → tubal motilite bozukluğu","Omuz ağrısı → ektopik rüptür bulgusu","Genç yaş (26) → düşük risk"],
+correctMulti:[0,2,3],hint:"Klamidya tüplere ne yapar? Sigara tubal fonksiyonu nasıl etkiler? Omuz ağrısı neyin bulgusu?",
+feedOk:"Harika! Klamidya = tubal hasar (6-7× risk artışı), Sigara = tubal motilite bozulur, Omuz ağrısı = Kehr belirtisi (intraperitoneal kan → diyafragma → C3-5 → omuz). Önceki düşük tek başına ektopik riski artırmaz. Genç yaş koruyucu değil.",
+feedNo:"Risk: Klamidya (tubal hasar), sigara (tubal motilite), omuz ağrısı (Kehr belirtisi = rüptür bulgusu). Önceki düşük tek başına ektopik riski artırmaz.",
+teach:"<b>Kehr Belirtisi:</b> İntraperitoneal kan → diyafragma irritasyonu → frenik sinir (C3-5) → omuz ucuna ağrı. Bu semptom kombinasyonunu duyduğunuzda ektopik düşünün!"},
+
+{p:1,lbl:"Soru 3/7",ttl:"İlk Tetkik",
+html:`<p class="sx">Hastayı muayene ettiniz: sol alt kadranda defans, servikse hareket ağrısı (Chandelier sign) şiddetli pozitif.</p>`,
+type:"single",q:"Acilde ilk isteyeceğiniz tetkik hangisi?",
+options:["Tam idrar tahlili","İdrar gebelik testi","Hemogram","Abdomen BT"],
+correct:1,hint:"2 dakikada sonuç veren, bedava, yatak başı uygulanabilen test?",
+feedOk:"Doğru! İdrar gebelik testi: 2 dk, yatak başı, pratik. Pozitif gelirse → β-hCG + USG → ektopik araştırması başlar. Bu tek test tüm algoritmanın kapısını açar.",
+feedNo:"İdrar gebelik testi ilk! 2 dk'da sonuç. Pozitifse → β-hCG + USG → ektopik değerlendirme. BT gereksiz radyasyon, idrar tahlili bu tabloda ikincil.",
+teach:"<b>Pratisyen İpucu:</b> Acilde doğurganlık çağı + karın ağrısı = idrara gebelik testi koy. Sonuç 2 dk. Bu basit refleks hayat kurtarır."},
+
+// F2
+{p:2,lbl:"Soru 4/7",ttl:"Sonuçlar ve Tanı",
+html:`<div class="lp"><div class="lh">Sonuçlar</div>
+<div class="lr"><span class="ln">Gebelik testi</span><span class="lv h">POZİTİF</span></div>
+<div class="lr"><span class="ln">β-hCG</span><span class="lv w">4.800 mIU/mL</span></div>
+<div class="lr"><span class="ln">Hb</span><span class="lv h">9.4 g/dL</span></div></div>
+<p class="sx"><b>USG:</b> Uterusta kese <span class="cr">YOK</span>. Sol adnekste <span class="cr">3.2 cm kitle</span>. Douglas'ta <span class="cr">serbest sıvı</span>.</p>`,
+type:"single",q:"Tanınız nedir?",
+options:["Erken intrauterin gebelik — henüz kese görülmemiş","Rüptüre ektopik gebelik","Over kist rüptürü","Komplet abortus"],
+correct:1,hint:"β-hCG 4.800 = diskriminasyon zonu (1500-2000) çok üstünde → uterusta kese OLMALI. Yoksa?",
+feedOk:"Doğru tanı! Rüptüre ektopik gebelik. β-hCG 4.800 >> diskriminasyon zonu → uterusta kese OLMALI → yoksa ektopik. Adneksiyal kitle + serbest sıvı + hipotansiyon = rüptür.",
+feedNo:"Rüptüre ektopik! β-hCG > diskriminasyon zonu ama kese yok = ektopik. Serbest sıvı = kanama. Hipotansiyon = rüptür.",
+teach:"<b>Diskriminasyon Zonu:</b> β-hCG >1500-2000 → TV-USG'de kese görülmeli. Bu değerin üzerinde kese yoksa ektopik olasılığı çok yüksek."},
+
+// F3
+{p:3,lbl:"Soru 5/7",ttl:"Tedavi Seçimi",
+html:`<p class="sx">Tanı: rüptüre ektopik. Hasta <span class="cr">hemodinamik instabil</span>.</p>`,
+type:"single",q:"Bu hastada metotreksat (medikal tedavi) uygun mudur?",
+options:["Evet — β-hCG <5000, uygun","Hayır — hemodinamik instabilite mutlak kontrendikasyon, acil cerrahi şart","Evet ama yüksek dozda","Önce metotreksat dene, başarısız olursa cerrahi"],
+correct:1,hint:"Metotreksat kriterleri: stabil + rüptür yok + β-hCG ideal <5000 + kitle <3.5 cm + FKA yok.",
+feedOk:"Kesinlikle hayır! Hemodinamik instabilite = metotreksat kontrendike. ACİL CERRAHİ gerekli. Sizin göreviniz: stabilize et, ameliyathaneye ulaştır.",
+feedNo:"Metotreksat bu hastada KONTRENDİKE! İnstabilite, rüptür, düşen Hb = cerrahi zorunlu.",
+teach:"<b>Metotreksat ne zaman?</b> SADECE: stabil + rüptür yok + β-hCG <5000 ideal + kitle <3.5 cm + FKA yok + takibe uyumlu hasta. BİRİ bile yoksa → cerrahi."},
+
+{p:3,lbl:"Soru 6/7",ttl:"Stabilizasyon",
+html:`<p class="sx">Uzman arandı, ameliyathane hazırlanıyor. Hasta bozuluyor.</p>`,
+type:"multi",q:"Uzman gelene kadar yapmanız gerekenler:",
+options:["İki geniş IV + hızlı kristaloid","Kan grubu + cross-match + ES hazırlığı","O₂ maskesi","Oral sıvı verin, rahatlatın","Trendelenburg pozisyonu"],
+correctMulti:[0,1,2],hint:"Hemodinamik instabilite = agresif sıvı resüsitasyonu.",
+feedOk:"Doğru! IV sıvı + kan hazırlığı + O₂. Oral sıvı şokta anlamsız (aspirasyon riski!). Trendelenburg artık önerilmiyor (kanıt yetersiz). Göreviniz: hastayı ameliyathaneye CANLI ulaştırmak.",
+feedNo:"IV + kan + O₂. Oral sıvı şokta kontrendike (aspirasyon!). Trendelenburg güncel değil.",
+teach:"<b>Stabilizasyon:</b> 2 geniş IV (14-16G) → kristaloid → kan hazırlığı → O₂. Cross-match bekleyemezseniz O Rh(−) kan verilebilir."},
+
+// F4
+{p:4,lbl:"Soru 7/7",ttl:"Sonuç ve Ders",
+html:`<p class="sx">Laparoskopi yapıldı: sol tüpte rüptüre ektopik, salpinjektomi yapıldı. Hasta stabilize oldu.</p>`,
+type:"single",q:"Bu olgudan çıkarılacak en önemli pratisyen ders?",
+options:["Ektopik nadir, endişeye gerek yok","Gebelik testi (+) + karın ağrısı = uterusta kese doğrulanana kadar ektopik kabul et","Her karın ağrısına BT çekilmeli","Metotreksat her zaman ilk tercih"],
+correct:1,hint:"Acilde gözden kaçan ektopik = ölüm.",
+feedOk:"🎯 ALTIN KURAL: Gebelik testi (+) + karın ağrısı = ektopik dışlanana kadar ektopik kabul et. Ektopik gebeliklerin %1-2'si ölümle sonuçlanır. Erken tanı koyarsanız hayat kurtarırsınız.",
+feedNo:"Gebelik (+) + ağrı = ektopik dışlanana kadar ektopik! Ektopik 1. trimester maternal ölümlerin en sık nedeni.",
+teach:"<b>İstatistik:</b> Tüm gebeliklerin %1-2'si ektopik. 1. trimester maternal ölüm nedeni #1. Gebelik testi koyma refleksi = hayat kurtarma refleksi."}
+]},
+
+// ══════════════════ 2: ABORTUS + MOL ══════════════════
+{title:"Gebe Hasta Kanıyor",icon:"🤰",desc:"10 haftalık gebe, artan vajinal kanama ve kramp ile acilde",diff:2,steps:[
+{p:1,lbl:"Soru 1/7",ttl:"İlk Değerlendirme",
+html:`<div class="narr">33 yaşında kadın: "Hamileyim, kanama durmuyor, tuvalette et parçası düştü!"</div>
+<p class="sx">SAT: 10 hafta. G3P1A1. 3 gündür kanama (artan). Alt karında kramp. Hemodinamik stabil (TA 118/74, nabız 90).</p>`,
+type:"single",q:"Bu hasta hemodinamik stabil. İlk sormanız gereken şey nedir?",
+options:["\"Ağrınız ne kadar şiddetli?\" — ağrı skorlama","\"Düşen o dokuyu getirebildiniz mi?\" — makroskopik inceleme gerekiyor","\"Ne zaman son ultrason oldunuz?\" — önceki USG sonuçları","\"Alerji var mı?\" — ilaç alerjisi"],
+correct:1,hint:"Atılan doku koryon villusu mu desidua mı? Bu ayrım tanıyı değiştirir.",
+feedOk:"Mükemmel refleks! Dokuyu istemek kritik. Su testi: SF içinde villuslar 'deniz yosunu' gibi dalgalanır = gebelik materyali. Sadece desidua ise → ektopik olasılığı da düşünülmeli!",
+feedNo:"Doku incelemesi tanı değiştirici! Su testi: doku SF içinde → villuslar dallanmış yapılar gösterir.",
+teach:"<b>Su Testi:</b> SF içinde villuslar = deniz yosunu. Desidua/pıhtı = düz kalır. Yatak başı, bedava, 1 dakika."},
+
+{p:1,lbl:"Soru 2/7",ttl:"Hangi Tetkikleri İstersiniz?",
+html:`<p class="sx">Gebelik testi pozitif. Hastayı değerlendirmeye alıyorsunuz.</p>`,
+type:"multi",q:"Bu hastada istemeniz gereken tetkikler:",
+options:["β-hCG (kantitatif)","Hemogram","Kan grubu ve Rh faktörü","Transvajinal USG","Koagülasyon paneli (stabil hasta için)"],
+correctMulti:[0,1,2,3],hint:"β-hCG = gebelik takibi. Hemogram = kanama miktarı. Kan grubu = Rh! USG = lokalizasyon ve canlılık. Stabil hastada koagülasyon acil mi?",
+feedOk:"Tam doğru! β-hCG (gebelik durumu) + Hemogram (anemi?) + Kan grubu (Rh kontrolü — anti-D gerekebilir!) + USG (kese, FKA, lokalizasyon). Stabil hastada koagülasyon paneli acil değil.",
+feedNo:"β-hCG + Hemogram + Kan grubu/Rh + USG. Rh kontrolü çok sık unutulur! Rh(−) hastada anti-D verilmezse gelecek gebeliklerde hemolitik hastalık riski var.",
+teach:"<b>Rh Kontrolü:</b> HER gebelik kaybında Rh faktörü kontrol edilmeli. Rh(−) → anti-D uygulanmalı. Bu adım sık atlanır ama gelecekteki gebelikleri korur!"},
+
+// F2
+{p:2,lbl:"Soru 3/7",ttl:"USG ve Muayene",
+html:`<p class="sx"><b>Spekulum:</b> Os <span class="cr">açık</span>. Os'ta materyal <span class="cr">sarkıyor</span>.</p>
+<p class="sx"><b>TV-USG:</b> Heterojen materyal (~22 mm). Kese <span class="cr">yok</span>. FKA <span class="cr">yok</span>.</p>`,
+type:"single",q:"Tanınız?",
+options:["Düşük tehdidi (abortus imminens)","İnkomplet abortus","Missed abortus","Komplet abortus"],
+correct:1,hint:"Os açık + kısmen atılmış + kavitede artık = ?",
+feedOk:"Doğru! İnkomplet abortus. Os açık ✓ + kısmen atılmış ✓ + kavitede artık ✓.",
+feedNo:"İnkomplet abortus. İmminens: os kapalı, FKA(+). Missed: os kapalı, FKA(−). Komplet: kavite boş.",
+teach:"<b>Pratisyen İpucu:</b> Os kapalı + FKA var = izle, uzman randevusu ver. Os açık + materyal = UZMAN ACIL. Os kapalı + FKA yok = missed, uzman planla."},
+
+{p:2,lbl:"Soru 4/7",ttl:"β-hCG Bulmacası",
+html:`<p class="sx">Tanı: inkomplet abortus. Ama β-hCG sonucuna bakın:</p>
+<div class="lp"><div class="lh">Dikkat!</div>
+<div class="lr"><span class="ln">β-hCG</span><span class="lv h">78.000 mIU/mL</span></div></div>
+<p class="sx">Düşük yapan hastada β-hCG düşmeye başlamalı. Bu değer <span class="hl">çok yüksek</span>.</p>`,
+type:"single",q:"Bu yüksek β-hCG size neyi düşündürür?",
+options:["Normal — düşükte β-hCG birkaç gün yüksek kalabilir","Mol gebelik olasılığı — küretaj materyali MUTLAKA patolojiye","İkiz gebelik artığı","Lab hatası, tekrar edin"],
+correct:1,hint:"Düşükte β-hCG düşmeli. Yüksek kaldıysa trofoblastik hastalık?",
+feedOk:"Harika! Mol olasılığı düşünülmeli. Pratisyen hekimin yapması gereken: küretaj materyalinin MUTLAKA patolojiye gönderilmesini sağlamak!",
+feedNo:"Mol düşünülmeli! Materyal HER ZAMAN patolojiye gönderilir. Sürprizler olabilir.",
+teach:"<b>Kural:</b> Küretaj materyali ASLA çöpe atılmaz. HER ZAMAN patolojiye gönderilir. Mol gebelik tanısı sadece histopatoloji ile konur."},
+
+// F3
+{p:3,lbl:"Soru 5/7",ttl:"Patoloji Sürprizi ve Yönetim",
+html:`<div class="lp"><div class="lh">Patoloji</div>
+<div class="lr"><span class="ln">Tanı</span><span class="lv h">KOMPLET HİDATİDİFORM MOL</span></div></div>`,
+type:"multi",q:"Mol gebelik sonrası yapılması ZORUNLU olanları seçin:",
+options:["Haftalık β-hCG takibi planla","Akciğer grafisi iste (metastaz tarama)","Rh kontrolü — gerekirse anti-D","6-12 ay güvenilir kontrasepsiyon","Profilaktik kemoterapi başlat"],
+correctMulti:[0,1,2,3],hint:"β-hCG takibi, AC grafisi, Rh kontrolü, kontrasepsiyon — hangisi zorunlu hangisi değil?",
+feedOk:"Doğru! Hepsi zorunlu: β-hCG takibi + AC grafisi (akciğer en sık metastaz) + Rh kontrolü + Kontrasepsiyon. Profilaktik kemoterapi ENDİKE DEĞİL — sadece GTN gelişirse.",
+feedNo:"Zorunlu: β-hCG + AC grafisi + Rh + Kontrasepsiyon. Profilaktik kemoterapi gerekmez. GTN gelişirse verilir.",
+teach:"<b>GTN Riski:</b> Komplet mol %15-20, parsiyel %1-5. İyi haber: GTN kemoterapiye %95+ yanıt verir!"},
+
+{p:3,lbl:"Soru 6/7",ttl:"Hasta Bilgilendirme",
+html:`<p class="sx">Hastaya mol gebelik tanısını açıklıyorsunuz. Hasta çok endişeli: "Kanser mi oldum?"</p>`,
+type:"single",q:"Hastanıza ne söylersiniz?",
+options:["\"Kanser değil ama kansere dönüşebilir, çok tehlikeli\"","\"Mol gebelik iyi huylu bir durum ama düzenli takip şart, kontrollere gelmeniz çok önemli\"","\"Endişelenmeyin, hiçbir şey olmaz\"","\"Bilmiyorum, uzmanınıza sorun\""],
+correct:1,hint:"Doğru, empatik, panik yaratmayan ama ciddiyeti aktaran iletişim.",
+feedOk:"Mükemmel! Mol gebelik iyi huylu ama takip ZORUNLU. 'İyi huylu + ama takip şart' mesajı doğru dengeyi kurar. Kontrolleri aksatmaması hayati önem taşıyor.",
+feedNo:"Doğru yaklaşım: 'İyi huylu ama takip şart.' Aşırı korkutmak da, küçümsemek de yanlış. Kontrollerin hayati önemini vurgulamak gerekir.",
+teach:"<b>Hasta Bilgilendirme:</b> 1) İyi huylu başlar 2) Nadiren kötü huyluya dönüşebilir (%15-20) 3) Düzenli kan testi ile erken yakalanır 4) Tedavisi çok başarılı (%95+ kür) 5) 6-12 ay gebelikten korunma şart."},
+
+// F4
+{p:4,lbl:"Soru 7/7",ttl:"Komplikasyon Senaryosu",
+html:`<p class="sx">Takipte 6. haftada β-hCG düşmek yerine <span class="cr">yükselmeye başladı</span>: 500 → 800 → 1200.</p>`,
+type:"single",q:"Bu ne anlama geliyor?",
+options:["Normal dalgalanma, takibe devam","GTN (gestasyonel trofoblastik neoplazi) gelişmiş — kemoterapi gerekiyor","Yeni gebelik oluşmuş","Lab hatası"],
+correct:1,hint:"β-hCG düşmesi gerekirken yükseliyor = ?",
+feedOk:"🎯 GTN gelişmiş! β-hCG platosu veya yükselişi = trofoblastik neoplazi. Kemoterapi (genellikle tek ajan metotreksat) ile %95+ kür. Erken yakalandığı için prognoz mükemmel — sizin düzenli takibiniz sayesinde!",
+feedNo:"GTN! β-hCG yükselmesi = aktif trofoblastik hastalık. Kemoterapi ile tedavi edilir. Erken tanı = mükemmel prognoz.",
+teach:"<b>Sonuç:</b> Pratisyen hekimin mol gebelik takibindeki rolü: 1) β-hCG takibini aksatma 2) Yükseliş/plato → hemen yönlendir 3) Kontrasepsiyonu sağla. Bu basit takip hastanın hayatını kurtarır."}
+]},
+
+// ══════════════════ 3: POSTMENOPAUSAL ══════════════════
+{title:"\"Adetim Geri Geldi\"",icon:"🔬",desc:"62 yaşında kadın, 10 yıldır menopozda, yeniden kanama başlamış",diff:3,steps:[
+{p:1,lbl:"Soru 1/8",ttl:"İlk Karşılaşma",
+html:`<div class="narr">Gündüz polikliniğindesiniz. 62 yaşında kadın: "10 yıldır adetim yoktu, 3 haftadır kanıyorum. Yaşlılığa bağlı mıdır? İlaç yazarsanız geçer mi?"</div>
+<p class="sx">Kanama ağrısız, aralıklı. Bilinen: <span class="hl">DM (15 yıl), HT, BMI 36, nullipar</span>. 3 yıldır <span class="hl">tamoxifen</span> (meme Ca).</p>`,
+type:"single",q:"Hastanız \"ilaç yazın geçsin\" diyor. Ne yaparsınız?",
+options:["Vajinal östrojen krem yazın — muhtemelen atrofi","\"Menopoz sonrası kanama her zaman ciddi kabul edilir, sizi tetkik etmeliyiz\"","\"Tamoxifen yan etkisi, normal\" deyip rahatlatın","\"Yaşa bağlıdır\" deyip 3 ay gözlem önerin"],
+correct:1,hint:"Altın kural: Postmenopozal kanama = ?",
+feedOk:"Doğru! ALTIN KURAL: Postmenopozal kanama = aksine ispat edilene kadar endometrium kanseri düşün. Nedenlerin %10'u kanserdir! İlaç yazmadan ÖNCE değerlendirme.",
+feedNo:"Postmenopozal kanama ASLA normal değil! %10 kanser riski = her hasta değerlendirilmeli.",
+teach:"<b>PMK Nedenleri:</b> Atrofi %60-80, polip %2-12, hiperplazi %5-10, ENDOMETRİUM CA %10!"},
+
+{p:1,lbl:"Soru 2/8",ttl:"Anamnez Derinleştirme",
+html:`<p class="sx">Hastayı detaylı sorguladınız. Şimdi risk faktörlerini değerlendiriyorsunuz.</p>`,
+type:"multi",q:"Endometrium kanseri risk faktörü olanları seçin:",
+options:["Obezite (BMI 36)","Nulliparite","Tamoxifen kullanımı","Tip 2 DM","Hipertansiyon","10 yıldır menopozda olma"],
+correctMulti:[0,1,2,3,4],hint:"Ortak mekanizma: karşılanmamış östrojen. Menopoz SÜRESİ kendi başına risk mi?",
+feedOk:"Harika! Hepsi risk: Obezite → aromataz → periferik östrojen. Nulliparite → progesteron eksikliği. Tamoxifen → endometriumda PROöstrojen! DM + HT → metabolik sendrom. Menopoz süresi tek başına risk DEĞİL (geç menopoza GİRİŞ >55 risk).",
+feedNo:"Obezite ✓ Nulliparite ✓ Tamoxifen ✓ DM ✓ HT ✓. Menopoz süresi değil, geç menopoza GİRİŞ (>55 yaş) risk faktörüdür.",
+teach:"<b>Tamoxifen Paradoksu:</b> Memede anti-östrojen, endometriumda PROöstrojen! Endo Ca riski 2-7× artar."},
+
+{p:1,lbl:"Soru 3/8",ttl:"Muayene ve İlk Tetkik",
+html:`<p class="sx">Muayene: Vajina atrofik, servikste lezyon yok, uterus normal.</p>`,
+type:"single",q:"İsteyeceğiniz ilk tetkik?",
+options:["Transvajinal USG","CA-125","Smear testi","Direkt biyopsi yönlendirmesi"],
+correct:0,hint:"Non-invaziv, ucuz, endometrial kalınlığı ölçen test?",
+feedOk:"Doğru! TV-USG ile endometrial kalınlık: ≤4 mm = düşük risk, >4 mm = biyopsi gerekli. Çoğu hastanede yapılabilir.",
+feedNo:"TV-USG ilk! CA-125 endo Ca taramasında kullanılmaz. Smear serviks için.",
+teach:"<b>Eşik:</b> Postmenopozal + kanama → endometrium ≤4mm = NPD %99. >4mm → biyopsi."},
+
+// F2
+{p:2,lbl:"Soru 4/8",ttl:"USG Sonucu Yorumlama",
+html:`<div class="vb"><div class="vi"><div class="vl">Endometrium</div><div class="vv c">18 mm</div></div><div class="vi"><div class="vl">Yapı</div><div class="vv w">Heterojen</div></div><div class="vi"><div class="vl">Kavite</div><div class="vv w">Polipoid lezyon?</div></div><div class="vi"><div class="vl">Overler</div><div class="vv g">Atrofik</div></div></div>`,
+type:"single",q:"Bu USG sonucu ne anlama geliyor?",
+options:["Normal postmenopozal endometrium — takip yeterli","Endometrium çok kalın (>4 mm) — biyopsi ZORUNLU","Polip olabilir ama tehlikeli değil, 3 ay bekle","Sadece atrofi, krem yaz"],
+correct:1,hint:"18 mm >> 4 mm eşiği. Heterojen yapı + polipoid lezyon şüphesi...",
+feedOk:"Doğru! 18 mm >> 4 mm eşiği. Bu hasta biyopsi yapılmadan tedavi BAŞLANAMAZ. Kadın doğuma hızla yönlendirin.",
+feedNo:"18 mm = biyopsi zorunlu! >4 mm eşiğinin 4.5 katı. Beklemek, krem yazmak = tanıyı geciktirmek = kanser ilerleyebilir.",
+teach:"<b>Pratisyen İpucu:</b> USG'de endometrium >4mm + PMK = TANİ KOYMAYA ÇALIŞMAYIN, hızla kadın doğuma yönlendirin. Sizin göreviniz: şüphelenmek + tetkik istemek + yönlendirmek."},
+
+{p:2,lbl:"Soru 5/8",ttl:"Biyopsi Sonucu",
+html:`<div class="lp"><div class="lh">Patoloji</div>
+<div class="lr"><span class="ln">Tanı</span><span class="lv h">Endometrioid adenokarsinom, Grade 1</span></div>
+<div class="lr"><span class="ln">ER/PR</span><span class="lv n">Pozitif</span></div></div>`,
+type:"single",q:"Bu kanser tipi ve prognozu hakkında hangisi doğru?",
+options:["Tip 2 (seröz) — kötü prognoz, acil radikal cerrahi","Tip 1 (endometrioid) — östrojene bağlı, iyi prognoz (%85+ sağkalım)","Kanser evresinden bağımsız olarak kemoterapi ilk tedavi","Grade 1 = metastatik demek"],
+correct:1,hint:"Endometrioid + Grade 1 + ER/PR(+) = ?",
+feedOk:"Doğru! Tip 1: östrojene bağlı, iyi diferansiye (Grade 1), ER/PR(+) = iyi prognoz. 5 yıllık sağkalım %85-95. SİZİN erken şüpheniz ve yönlendirmeniz bu hastanın hayatını kurtardı.",
+feedNo:"Tip 1 endometrioid: östrojene bağlı, iyi prognoz. Grade 1 = iyi diferansiye = en iyi prognoz grubu. ER/PR(+) = hormonal tedaviye yanıt verebilir.",
+teach:"<b>Dualistik Model:</b> Tip 1 (%80): endometrioid, östrojen bağımlı, iyi prognoz. Tip 2 (%20): seröz/berrak, p53, kötü prognoz."},
+
+// F3
+{p:3,lbl:"Soru 6/8",ttl:"Hastanıza Nasıl Söylersiniz?",
+html:`<p class="sx">Hasta tekrar geldi: "Kanser mi çıktı doktor bey?"</p>`,
+type:"single",q:"Hastanıza ne söylersiniz?",
+options:["\"Çok ileri evre, yapılacak bir şey yok\"","\"İyi huylu polipti, endişelenmeyin\"","\"Evet, endometrium kanseri. Ama erken yakalandı, tedavisi çok başarılı, sizi kadın doğum yönlendirecek\"","\"Ben bilmiyorum, uzmanınıza sorun\""],
+correct:2,hint:"Doğru + empatik + umut veren + yönlendirici.",
+feedOk:"Mükemmel! Doğruyu söyleyin + erken teşhis avantajını vurgulayın + tedavi planı olduğunu belirtin. Grade 1 endo Ca = %85-95 sağkalım!",
+feedNo:"'Erken yakalandı, tedavisi başarılı' = doğru ve destekleyici. Saklamak veya umut kırmak yanlış.",
+teach:"<b>İletişim İpucu:</b> Kanser haberini verirken: 1) Açık ve dürüst olun 2) 'Erken yakalandı' umut verir 3) Tedavi planı olduğunu söyleyin 4) Destek sunun 5) Soruları yanıtlayın."},
+
+// F4
+{p:4,lbl:"Soru 7/8",ttl:"Ya Geç Kalsaydınız?",
+html:`<p class="sx">Bu hastayı ilk geldiğinde "atrofidir, krem yazayım" deyip göndermiş olsaydınız ne olabilirdi?</p>`,
+type:"single",q:"Tedavisiz bırakılan erken evre endometrium kanserinde ne olur?",
+options:["Kendiliğinden geriler — östrojen düşük menopozda","İleri evreye ilerler — myometrial invazyon, lenf nodu metastazı, uzak metastaz","Sadece kanama devam eder ama ilerleme riski düşük","10 yıl boyunca değişmez"],
+correct:1,hint:"Kanser tedavi edilmezse ne olur?",
+feedOk:"Doğru! Tedavisiz bırakılan endo Ca → myometrium invazyon derinleşir → servikal yayılım → lenf nodu → uzak metastaz. Evre IA (%95 sağkalım) → Evre IV (%15 sağkalım). SİZİN erken tanınız arasındaki fark bu kadar büyük!",
+feedNo:"İlerleme kaçınılmaz! Evre IA → IV. 5 yıllık sağkalım: IA %95, IV %15. Erken tanı hayat kurtarır.",
+teach:"<b>Evre ve Sağkalım:</b> IA (%95), IB (%85), II (%75), III (%50), IV (%15). Sizin 'postmenopozal kanama = tetkik' refleksiniz bu farkı yaratır."},
+
+{p:4,lbl:"Soru 8/8",ttl:"Algoritma Özeti",
+html:`<p class="sx">Bu olgudan öğrendiğiniz algoritma:</p>`,
+type:"single",q:"Postmenopozal kanama algoritması hangisi?",
+options:["Kanama → Krem yaz → Geçmezse USG","Kanama → USG → Endometrium ≤4mm ise takip, >4mm ise kadın doğuma yönlendir","Kanama → CA-125 → Yüksekse biyopsi","Kanama → Smear → Normal ise gönder"],
+correct:1,hint:"Basit, hayat kurtarıcı algoritma.",
+feedOk:"🎯 Mükemmel! PMK → USG → ≤4mm = takip, >4mm = yönlendir. Bu kadar basit, bu kadar hayat kurtarıcı. Pratisyen hekimin en değerli silahı: doğru algoritmayı bilmek.",
+feedNo:"PMK → USG → ≤4mm takip, >4mm yönlendir. CA-125 ve smear bu algoritmada yeri yok.",
+teach:"<b>ÖZET:</b> Postmenopozal kanama → TV-USG → ≤4mm takip, >4mm kadın doğuma yönlendir. Bu 3 adımlık algoritma hayat kurtarır."}
+]},
+
+// ══════════════════ 4: PREECLAMPSIA ══════════════════
+{title:"\"Başım Çatlıyor\"",icon:"🧠",desc:"34 haftalık gebe, baş ağrısı, gözlerde ışık çakmaları, mide yanması",diff:4,steps:[
+{p:1,lbl:"Soru 1/8",ttl:"İlk Karşılaşma",
+html:`<div class="narr">29 yaşında G1P0, 34 hft gebe. "Başım çatlıyor, gözlerimde ışıklar çakıyor, karnımın üstü yanıyor."</div>
+<div class="vb"><div class="vi"><div class="vl">TA</div><div class="vv c">174/114</div></div><div class="vi"><div class="vl">Nabız</div><div class="vv">86</div></div><div class="vi"><div class="vl">DTR</div><div class="vv w">3+</div></div></div>`,
+type:"single",q:"Bu tablo neyi düşündürür?",
+options:["Migren — gebelikte sık","Ağır preeklampsi — hayatı tehdit eden acil","Gebelik kolestazı","Anksiyete atağı"],
+correct:1,hint:"Gebe + TA >160/110 + baş ağrısı + görme + epigastrik ağrı = ?",
+feedOk:"Doğru! Ağır preeklampsi. TA ≥160/110 + serebral + vizüel + hepatik semptom = ciddiyet kriterleri. Nöbet (eklampsi) veya inme riski!",
+feedNo:"Ağır preeklampsi! Migren bu TA'yı açıklamaz. Bu bir acil durumdur.",
+teach:"<b>Preeklampsi Ciddiyet Kriterleri:</b> TA ≥160/110, serebral/vizüel semptom, epigastrik ağrı, trombosit <100K, KC enzimleri ↑, kreatinin >1.1, pulmoner ödem. TEK KRİTER yeterli!"},
+
+{p:1,lbl:"Soru 2/8",ttl:"Tetkik — Ne İstersiniz?",
+html:`<p class="sx">Kadın doğumu aradınız, yolda. Bu sürede tetkik istemelisiniz.</p>`,
+type:"multi",q:"İstemeniz gereken LAB tetkiklerini seçin:",
+options:["Hemogram (trombosit özellikle!)","AST/ALT (karaciğer enzimleri)","LDH + periferik yayma (hemoliz araştırma)","Kreatinin","İdrar proteini (spot veya strip)"],
+correctMulti:[0,1,2,3,4],hint:"HELLP sendromunu araştırıyorsunuz: H=hemoliz, EL=KC enzimleri, LP=trombosit. Ayrıca böbrek ve proteinüri.",
+feedOk:"Tam doğru! Hepsi zorunlu. Trombosit + KC enzimleri + LDH/yayma = HELLP taraması. Kreatinin = böbrek. Proteinüri = preeklampsi tanı kriteri. Bu tetkikler hem tanıyı hem ciddiyeti belirler.",
+feedNo:"Hepsi gerekli! Bu tetkiklerle HELLP sendromunu, böbrek tutulumunu ve preeklampsi tanısını doğrularsınız.",
+teach:"<b>HELLP Tarama:</b> Trombosit + AST/ALT + LDH + periferik yayma. Bu 4 test HELLP tanısı için yeterli. Pratisyen hekimin bilmesi gereken en önemli lab paneli!"},
+
+// F2
+{p:2,lbl:"Soru 3/8",ttl:"Lab Geldi — İkinci Tanı",
+html:`<div class="lp"><div class="lh">Lab</div>
+<div class="lr"><span class="ln">Trombosit</span><span class="lv h">78.000</span></div>
+<div class="lr"><span class="ln">AST</span><span class="lv h">310</span></div>
+<div class="lr"><span class="ln">LDH</span><span class="lv h">680</span></div>
+<div class="lr"><span class="ln">P. yayma</span><span class="lv h">Şistositler (+)</span></div></div>`,
+type:"single",q:"Bu lab tablosu ağır preeklampsiye EK olarak neyi gösterir?",
+options:["Akut böbrek yetmezliği","HELLP sendromu","DİK","TTP"],
+correct:1,hint:"H = Hemoliz (şistosit + LDH↑), EL = KC enzimleri↑, LP = Trombosit↓.",
+feedOk:"Doğru! HELLP: Hemoliz ✓ + KC↑ ✓ + Trombosit↓ ✓. Preeklampsinin ciddi komplikasyonu. ACİL DOĞUM endikasyonu!",
+feedNo:"HELLP! H+EL+LP. Tüm kriterler mevcut.",
+teach:"<b>Pratisyen İpucu:</b> Trombosit düşük + KC yüksek + LDH yüksek = HELLP düşün, kadın doğuma ACIL haber ver."},
+
+// F3
+{p:3,lbl:"Soru 4/8",ttl:"İlk Tedavi — Siz Başlatıyorsunuz",
+html:`<p class="sx">Uzman 15 dk sonra gelecek. Siz tedaviyi başlatmalısınız.</p>`,
+type:"single",q:"İLK tedavi eyleminiz nedir?",
+options:["MgSO₄ — eklampsi profilaksisi","IV antihipertansif — TA'yı acil düşür","NST taktır","Proteinüri sonucunu bekle"],
+correct:1,hint:"TA 174/114 → intrakraniyal kanama riski! İnme mi eklampsi mi daha acil tehdit?",
+feedOk:"Doğru! TA ≥160/110 = İLK DAKİKALARDA düşürülmeli. İnme riski saniyelerle ölçülür! Labetalol 20mg IV veya Nifedipin 10mg oral. MgSO₄ hemen ardından. Sıra: TA → MgSO₄.",
+feedNo:"Antihipertansif İLK! TA her dakika yüksek kaldığında inme riski artar. MgSO₄ hemen ardından gelir.",
+teach:"<b>Pratisyen İçin:</b> 1) Labetalol 20mg IV veya 2) Nifedipin 10mg kapsül oral (dil altı DEĞİL). İkisi de yoksa → Hidralazin 5mg IV. Hedef: <160/110 ama yavaş düşür (uteroplasental perfüzyon)."},
+
+{p:3,lbl:"Soru 5/8",ttl:"MgSO₄ Yükleme",
+html:`<p class="sx">TA biraz geriledi. Şimdi eklampsi profilaksisi başlatıyorsunuz.</p>`,
+type:"single",q:"MgSO₄ yükleme dozu nedir?",
+options:["1g IV hızlı","4g IV — 15-20 dakikada","10g IV — hızlı bolus","2g IM — her iki kalçaya"],
+correct:1,hint:"Standart yükleme dozu WHO/ACOG.",
+feedOk:"Doğru! 4g IV 15-20 dakikada (yükleme) → ardından 1-2g/saat idame. Bu doz eklampsi nöbetini %58 azaltır (Magpie trial).",
+feedNo:"4g IV 15-20 dk (yükleme) → 1-2g/saat (idame). Hızlı bolus tehlikeli (kardiyak depresyon). 1g yetersiz.",
+teach:"<b>MgSO₄ Takibi — 3 Parametre:</b> 1) DTR saatte bir (kayıp = toksisite!) 2) Solunum sayısı (<12 = tehlike) 3) İdrar çıkışı (<30 mL/saat = doz azalt). Bu 3 parametre lab olmadan izlenebilir!"},
+
+// F4
+{p:4,lbl:"Soru 6/8",ttl:"MgSO₄ Toksisitesi!",
+html:`<div class="narr">2 saat sonra hemşire: "Doktor, refleks alamıyorum, solunumu yavaşladı!"</div>
+<div class="vb"><div class="vi"><div class="vl">DTR</div><div class="vv c">0 (kayıp)</div></div><div class="vi"><div class="vl">Solunum</div><div class="vv c">9/dk</div></div><div class="vi"><div class="vl">İdrar/2saat</div><div class="vv c">25 mL</div></div></div>`,
+type:"single",q:"İLK eyleminiz?",
+options:["Kalsiyum glukonat (antidot) hemen ver","MgSO₄ infüzyonunu DURDUR","Mg düzeyi gönder, sonucu bekle","Normal — sedatif etki"],
+correct:1,hint:"Toksik ajanı kesmeden antidot = yanlış sıra!",
+feedOk:"Doğru! İLK: infüzyonu DURDUR → O₂ → Kalsiyum glukonat 1g IV yavaş → Mg düzeyi. İlacı kesmek HER ZAMAN ilk adımdır. Oligüri = Mg birikiminin sebebi.",
+feedNo:"DURDUR ilk! Sonra antidot. İlacı kesmeden antidot vermek kaynağı kesmeden yangın söndürmek gibidir.",
+teach:"<b>Mg Toksisite Basamakları:</b> 4-7=terapötik, 8-10=DTR↓, 10-13=solunum↓, >15=kardiyak. Antidot: Ca glukonat 1g IV yavaş (2-5 dk)."},
+
+{p:4,lbl:"Soru 7/8",ttl:"Kötüleşme — Doğum Kararı",
+html:`<p class="sx">Stabilize edildi. 6 saat sonra: trombosit <span class="cr">52.000↓</span>, AST <span class="cr">480↑</span>. Fetal monitörde <span class="cr">geç deselerasyonlar</span>.</p>`,
+type:"single",q:"Kararınız?",
+options:["Steroid 2. dozunu bekle (12 saat)","Trombosit verin, doğumu erteleyin","Acil sezaryen — hem anne hem bebek bozuluyor","Vajinal indüksiyon başlayın"],
+correct:2,hint:"Maternal bozulma + fetal distress = ?",
+feedOk:"Doğru! Acil sezaryen. Maternal (HELLP kötüleşiyor) + fetal (geç deselerasyon). Steroid beklemek ölüm riski. HELLP'te kesin tedavi = DOĞUM.",
+feedNo:"Acil sezaryen! Her iki taraftan da alarm. Bekleme hayat riski.",
+teach:"<b>HELLP Doğum:</b> ≥34 hft → stabilize → doğur. Maternal bozulma = derhal doğum. Kesin tedavi = doğum. Postpartum genellikle 24-48 saatte düzelir."},
+
+{p:4,lbl:"Soru 8/8",ttl:"Sonuç",
+html:`<p class="sx">Sezaryen yapıldı. Anne ve bebek stabil. Siz pratisyen olarak: tanı koydunuz, TA düşürdünüz, MgSO₄ başladınız, HELLP'i fark ettiniz, toksisiteyi yakaladınız.</p>`,
+type:"single",q:"Bu hastanın hayatını kurtaran en kritik pratisyen müdahale hangisiydi?",
+options:["MgSO₄ başlamak","TA'yı ilk dakikalarda düşürmek — inmeyi önlediniz","Lab istemek","NST taktırmak"],
+correct:1,hint:"TA 174/114'te her dakika = inme riski.",
+feedOk:"🎯 TA'yı düşürmek! İntrakraniyal kanama preeklamptik kadınlarda ölüm nedeni #1. Sizin ilk dakikalarda antihipertansif başlamanız inmeyi ÖNLEDİ. Diğer müdahaleler de kritik ama TA kontrolü en acildi.",
+feedNo:"TA düşürmek en acildi! İntrakraniyal kanama preeklampsi ölüm nedeni #1. İlk dakikalardaki TA kontrolü inmeyi önler.",
+teach:"<b>Özet:</b> Preeklampsi yönetiminde pratisyen hekim: 1) TA düşür (ilk dakikalar!) 2) MgSO₄ başlat 3) Lab iste (HELLP ara) 4) MgSO₄ toksisitesini izle 5) Uzmanı bilgilendir. Bu 5 adım hayat kurtarır."}
+]},
+
+// ══════════════════ 5: PLACENTA PREVIA ══════════════════
+{title:"Ağrısız Parlak Kanama",icon:"🩹",desc:"32 haftalık gebe, gece aniden ağrısız vajinal kanama başlamış",diff:3,steps:[
+{p:1,lbl:"Soru 1/7",ttl:"Gece Acili — İlk Temas",
+html:`<div class="narr">Gece 01:00. 35 yaşında G3P2 (2 önceki sezaryen), 32 hft. "Uyurken altım ıslandı, baktım kan." Ağrısı YOK.</div>
+<div class="vb"><div class="vi"><div class="vl">TA</div><div class="vv">112/72</div></div><div class="vi"><div class="vl">Nabız</div><div class="vv w">100</div></div><div class="vi"><div class="vl">Kanama</div><div class="vv c">Parlak kırmızı</div></div><div class="vi"><div class="vl">Uterin tonus</div><div class="vv g">Yumuşak, ağrısız</div></div></div>`,
+type:"single",q:"3. trimester + ağrısız + parlak kırmızı kanama. İlk düşünceniz?",
+options:["Plasenta dekolmanı","Plasenta previa","Serviks erozyonu","Normal doğum başlangıcı (show)"],
+correct:1,hint:"Ağrılı + karanlık = dekolman. Ağrısız + parlak = ?",
+feedOk:"Doğru! Plasenta previa. Ağrısız, parlak kırmızı, yumuşak uterus = previa. Dekolmanda ağrı + sert uterus + karanlık kanama beklenir.",
+feedNo:"Previa! Ağrısız + parlak + yumuşak uterus = previa. Dekolman: ağrılı + sert + karanlık.",
+teach:"<b>Hızlı Ayrım:</b> Ağrısız + parlak + yumuşak = PREVİA. Ağrılı + karanlık + sert = DEKOLMAN."},
+
+{p:1,lbl:"Soru 2/7",ttl:"Kritik Hata!",
+html:`<p class="sx">Hemşire vajinal muayene setini hazırladı. "Servikse bakalım mı doktor bey?" diyor.</p>`,
+type:"single",q:"Bu hastaya vajinal tuşe yapabilir misiniz?",
+options:["Evet — dilatasyon kontrol","HAYIR — previa dışlanana kadar tuşe YASAK","Evet ama dikkatli","Spekulum tamam ama tuşe olmaz — ikisi aynı şey"],
+correct:1,hint:"Previa'da plasenta os üzerinde. Parmağınız ne yapar?",
+feedOk:"Doğru! VAJİNAL TUŞE KONTRENDİKE! Os üzerindeki plasentaya parmak değerse = masif, kontrol edilemez kanama. USG ile lokalizasyon doğrulanmadan ASLA tuşe yapılmaz.",
+feedNo:"TUŞE YASAK! Os üzerindeki plasentayı parçalar → masif kanama → ölüm. Bu kural pratisyen hekimin bilmesi gereken en önemli yasaklardan biri.",
+teach:"<b>KRİTİK:</b> 3. trimester kanamada previa dışlanana kadar vajinal tuşe YASAK. Bu kuralı bilen pratisyen hekim hayat kurtarır, bilmeyen hayat kaybettirir."},
+
+{p:1,lbl:"Soru 3/7",ttl:"Doğru Tetkik",
+html:`<p class="sx">Tuşe yapmadınız. Tetkik istemeniz gerekiyor.</p>`,
+type:"single",q:"İlk isteyeceğiniz görüntüleme?",
+options:["Abdomen BT","Transvajinal/transabdominal USG — plasenta lokalizasyonu","MRI — plasenta detaylı değerlendirme","Direkt grafi"],
+correct:1,hint:"USG plasentanın nerede olduğunu gösterir. Os üzerinde mi?",
+feedOk:"Doğru! USG ile plasenta lokalizasyonu. Total previa mı, parsiyel mi, marginal mi? Bu bilgi tüm yönetimi belirler.",
+feedNo:"USG ilk! Plasenta os ilişkisini gösterir. BT gereksiz radyasyon, MRI bu aşamada gerekli değil.",
+teach:"<b>Previa Tipleri:</b> Total (os tamamen kapalı) → C/S zorunlu. Parsiyel/Marginal → plasenta-os mesafesine göre karar."},
+
+// F2
+{p:2,lbl:"Soru 4/7",ttl:"USG Sonucu + Risk Analizi",
+html:`<p class="sx"><b>USG:</b> Plasenta <span class="cr">os'u tamamen kapatıyor</span> (total previa). Bebek 32 hft, canlı.</p>`,
+type:"single",q:"Bu hastada previa riskini EN ÇOK artıran faktör ve ek olarak düşünmeniz gereken komplikasyon nedir?",
+options:["Yaş 35 → previa riski. Ek komplikasyon: preterm doğum","2 önceki sezaryen → uterin skar. Ek: PLASENTA AKRETA olasılığı!","Multiparite → previa riski. Ek: kordon prolapsusu","32 hft → erken doğum. Ek: RDS"],
+correct:1,hint:"Sezaryen skarı + previa = çok tehlikeli bir kombinasyon...",
+feedOk:"Doğru! 2 C/S = en önemli risk. VE: previa + sezaryen skarı = AKRETA riski %40! Akretada plasenta uterus duvarına yapışır → doğumda ayrılmaz → masif kanama → sezaryen histerektomi gerekebilir.",
+feedNo:"2 C/S + previa = akreta riski %40! Plasenta myometriuma invaze olabilir. Bu bilgiyi kadın doğuma mutlaka iletin.",
+teach:"<b>Akreta Riski:</b> Previa + 0 C/S = %3, +1 = %11, +2 = %40, +3 = %61! Pratisyen hekim bu riski bilmeli ve uzmanı uyarmalı."},
+
+// F3
+{p:3,lbl:"Soru 5/7",ttl:"Stabilizasyon",
+html:`<p class="sx">Total previa, 32 hft, kanama yavaşladı. Hasta şu an stabil.</p>`,
+type:"multi",q:"Stabilizasyon için yapacaklarınız:",
+options:["İki geniş IV + kristaloid","Kan grubu + cross-match + 4 ünite ES hazırlığı","Sol lateral pozisyon","Oksitosin infüzyonu başlat","Betametazon (steroid) — fetal akciğer matürasyonu"],
+correctMulti:[0,1,2,4],hint:"Oksitosin previada ne yapar? Steroid 32 haftada neden gerekli?",
+feedOk:"Doğru! IV + kan + sol lateral + steroid. Oksitosin previada kanamayı ŞİDDETLENDİREBİLİR (kontraksiyonu artırır) — bu aşamada kontrendike! Steroid 32 haftada fetal akciğer matürasyonu için verilir (doğum gerekebilir).",
+feedNo:"Oksitosin previada kanamayı artırır! Steroid 32 haftada fetal akciğer için verilir.",
+teach:"<b>Previa Stabilizasyonu:</b> IV + kan + sol lateral + O₂ + steroid. YAPMA: vajinal tuşe, oksitosin, vajinal tampon."},
+
+{p:3,lbl:"Soru 6/7",ttl:"Planlı Doğum Zamanı",
+html:`<p class="sx">Hasta stabilize oldu, yatırıldı, steroid verildi. Kadın doğum uzmanı takibe aldı.</p>`,
+type:"single",q:"Komplikasyonsuz total previada planlı sezaryen ne zaman yapılır?",
+options:["32 haftada — bebek yeterince büyük","36-37 haftada — planlı elektif sezaryen","40 haftaya kadar bekle — vajinal doğum denenebilir","Doğum başlayana kadar bekle"],
+correct:1,hint:"Total previada vajinal doğum mümkün mü? Ne zaman?",
+feedOk:"Doğru! Total previada vajinal doğum KONTRENDİKE. Planlı elektif sezaryen 36-37 haftada yapılır (spontan doğum ve kanama riski öncesi). Komplikasyon gelişirse (masif kanama, fetal distress) daha erken doğum.",
+feedNo:"36-37 haftada elektif sezaryen. Total previada vajinal doğum yapılamaz. 40 haftaya kadar beklemek spontan kanama ve acil doğum riski taşır.",
+teach:"<b>Sentinel Bleed:</b> İlk kanama genellikle 'uyarı kanaması' — durur ama TEKRAR EDECEK. Bu nedenle planlı sezaryen 36-37 haftada yapılır."},
+
+// F4
+{p:4,lbl:"Soru 7/7",ttl:"Gece Yeniden Kanama — Kriz!",
+html:`<p class="sx">35+2 haftada gece yeniden <span class="cr">masif kanama</span> başladı.</p>
+<div class="vb"><div class="vi"><div class="vl">TA</div><div class="vv c">90/55</div></div><div class="vi"><div class="vl">Nabız</div><div class="vv c">118</div></div><div class="vi"><div class="vl">Kanama</div><div class="vv c">Masif, aktif</div></div></div>`,
+type:"single",q:"Kararınız?",
+options:["36 haftayı bekle","Acil sezaryen — masif kanama + instabilite","Kan ver, stabilize et, doğumu ertele","Tokoliz başlat"],
+correct:1,hint:"Masif kanama + hipotansiyon = maternal hayat tehlikede.",
+feedOk:"🎯 Acil sezaryen! Masif kanama + instabilite = bekleme yok, haftadan bağımsız. Akreta şüphesi varsa sezaryen histerektomi planlanır. Kan transfüzyonu eş zamanlı yapılır AMA ameliyathaneye gidilir.",
+feedNo:"Acil sezaryen! Steroid veya stabilizasyon beklemek anneyi kaybettirebilir.",
+teach:"<b>Sonuç:</b> Pratisyen hekim olarak: 1) Previa tanısı koydunuz 2) Tuşe yapmadınız (hayat kurtarıcı!) 3) Akreta riskini bildiniz 4) Stabilize ettiniz 5) Acil kararı desteklediniz. Bu bilgi ve refleksler hayat kurtardı."}
+]}
+];
+
+// ════════ ENGINE ════════
+let ci=-1,si=0,tC=0,tW=0,dn=new Set(),an=false,ms=new Set();
+function rG(){let h='';D.forEach((c,i)=>{let d='';for(let j=0;j<4;j++)d+=`<span class="cd-dt${j<c.diff?' on':''}"></span>`;
+h+=`<div class="cd${dn.has(i)?' dn':''}" onclick="go(${i})"><div class="cd-top"><span class="cd-num">Olgu ${String(i+1).padStart(2,'0')}</span><span class="cd-ico">${c.icon}</span></div><div class="cd-t">${c.title}</div><div class="cd-d">${c.desc}</div><div class="cd-ft"><div class="cd-df">${d}</div><div class="cd-st ${dn.has(i)?'d':'r'}">${dn.has(i)?'✓ Tamamlandı':c.steps.length+' soru →'}</div></div></div>`});
+document.getElementById('gr').innerHTML=h}rG();
+function go(i){ci=i;si=0;an=false;ms=new Set();document.getElementById('gr').style.display='none';document.getElementById('gm').classList.add('on');document.getElementById('fin').innerHTML='';uS();rS()}
+function back(){document.getElementById('gr').style.display='grid';document.getElementById('gm').classList.remove('on');ci=-1;rG()}
+function uS(){document.getElementById('sG').textContent=tC;document.getElementById('sR').textContent=tW}
+function rS(){an=false;ms=new Set();const c=D[ci],s=c.steps[si],t=c.steps.length;
+let p='';for(let i=0;i<t;i++){let cl='';if(i<si)cl='d';else if(i===si)cl='a';p+=`<div class="ps ${cl}"></div>`}document.getElementById('pg').innerHTML=p;
+let b=`<div class="sc2">${PH[s.p]}<div class="lbl">${s.lbl}</div><div class="ttl">${s.ttl}</div>${s.html}<div class="ql">${s.q}</div>`;
+if(s.type==='single'){b+=`<div class="qt">Tek doğru cevap</div><div class="os" id="os">`; 'ABCDE'.split('').forEach((l,i)=>{if(i<s.options.length) b+=`<div class="ob" onclick="pS(${i})" id="o${i}"><span class="ol">${l}</span><span>${s.options[i]}</span></div>`});b+=`</div>`}
+else if(s.type==='multi'){b+=`<div class="qt">Birden fazla seçin → "Gönder"</div><div class="os" id="os">`;s.options.forEach((o,i)=>b+=`<div class="ob" onclick="tM(${i})" id="o${i}"><span class="ck" id="k${i}">✓</span><span>${o}</span></div>`);b+=`</div><button class="sm" id="sM" onclick="sM2()">Cevabı Gönder</button>`}
+if(s.hint)b+=`<button class="hb" onclick="sH()">💡 İpucu</button><div class="ht" id="hx">${s.hint}</div>`;
+b+=`</div>`;document.getElementById('sb').innerHTML=b;document.getElementById('fb').className='fb';document.getElementById('fb').style.display='none';document.getElementById('nx').classList.remove('sh')}
+function sH(){document.getElementById('hx').classList.toggle('sh')}
+function pS(i){if(an)return;an=true;const s=D[ci].steps[si];const ok=i===s.correct;for(let j=0;j<s.options.length;j++){const e=document.getElementById('o'+j);e.classList.add('ds');if(j===s.correct)e.classList.add('ok2');if(j===i&&!ok)e.classList.add('no2')}if(ok)tC++;else tW++;uS();sFb(ok?'fok':'fno',ok?'✓ Doğru!':'✗ Yanlış',ok?s.feedOk:s.feedNo,s.teach)}
+function tM(i){if(an)return;const e=document.getElementById('o'+i);if(ms.has(i)){ms.delete(i);e.classList.remove('chk')}else{ms.add(i);e.classList.add('chk')}}
+function sM2(){if(an)return;an=true;const s=D[ci].steps[si];const cr=new Set(s.correctMulti);const ex=cr.size===ms.size&&[...cr].every(x=>ms.has(x));const pt=!ex&&[...ms].some(x=>cr.has(x));for(let i=0;i<s.options.length;i++){const e=document.getElementById('o'+i);e.classList.add('ds');if(cr.has(i))e.classList.add('ok2');if(ms.has(i)&&!cr.has(i))e.classList.add('no2')}document.getElementById('sM').disabled=true;if(ex)tC++;else tW++;uS();sFb(ex?'fok':pt?'fpt':'fno',ex?'✓ Tam Doğru!':pt?'◐ Kısmen Doğru':'✗ Yanlış',ex?s.feedOk:s.feedNo,s.teach);ms=new Set()}
+function sFb(cls,t,tx,tw){const f=document.getElementById('fb');f.className=`fb sh ${cls}`;f.style.display='block';document.getElementById('fbt').textContent=t;let h=tx.replace(/\n/g,'<br>');if(tw)h+=`<div class="tw"><div class="twt">📖 Klinik Not</div>${tw}</div>`;document.getElementById('fbtx').innerHTML=h;const n=document.getElementById('nx');n.textContent=(si>=D[ci].steps.length-1)?'Olguyu Tamamla →':'Devam Et →';n.classList.add('sh')}
+function nxS(){if(si<D[ci].steps.length-1){si++;rS();window.scrollTo({top:0,behavior:'smooth'})}else{dn.add(ci);if(dn.size===D.length)fin();else{document.getElementById('sb').innerHTML=`<div class="sc2 rs2"><span class="re">✅</span><div class="rt">${D[ci].title} — Tamamlandı!</div><div class="rsu">Diğer olgulara devam edin</div><button class="rb" onclick="back()">← Olgu Seçimi</button></div>`;document.getElementById('fb').style.display='none';document.getElementById('nx').classList.remove('sh');document.getElementById('pg').innerHTML=''}}}
+function fin(){document.getElementById('gm').classList.remove('on');document.getElementById('gr').style.display='none';const tot=tC+tW,pct=Math.round(tC/tot*100);let em='🏆',mg='Olağanüstü!';if(pct<40){em='📚';mg='Tekrar gerekli'}else if(pct<60){em='💪';mg='Gelişme alanları var'}else if(pct<80){em='🌟';mg='İyi performans!'}else if(pct<100){em='🎯';mg='Neredeyse mükemmel!'}
+document.getElementById('fin').innerHTML=`<div class="sc2 rs2"><span class="re">${em}</span><div class="rt">${mg}</div><div class="rsu">6 olgu · ${tot} soru</div><div class="rp">${pct}%</div><div class="rbd"><div class="bi"><div class="bv" style="color:var(--em)">${tC}</div><div class="bl">Doğru</div></div><div class="bi"><div class="bv" style="color:var(--rs)">${tW}</div><div class="bl">Yanlış</div></div><div class="bi"><div class="bv">${tot}</div><div class="bl">Toplam</div></div></div><button class="rb" onclick="location.reload()">🔄 Baştan Oyna</button></div>`}
+</script>
+</body>
+</html>
